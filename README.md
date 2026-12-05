@@ -1,13 +1,13 @@
 # NOTAM API — Real-Time Notices to Air Missions
 
 [![RapidAPI](https://img.shields.io/badge/RapidAPI-SkyLink%20API-blue)](https://rapidapi.com/skylink-api-skylink-api-default/api/skylink-api)
-[![Free Tier](https://img.shields.io/badge/Free%20Tier-1%2C000%20req%2Fmo-green)](https://rapidapi.com/skylink-api-skylink-api-default/api/skylink-api)
+[![Free Trial](https://img.shields.io/badge/Free%20Trial-by%20application-green)](https://skylinkapi.com/apply/)
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://www.python.org/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-Node.js-yellow)](https://nodejs.org/)
 
 > Get active NOTAMs for any airport via the FAA SWIM real-time feed. Returns raw NOTAM text plus fully parsed fields — NOTAM ID, type, location, effective time, expiration time, and body. No polling of government portals required.
 
-The **SkyLink NOTAM API** taps directly into the FAA SWIM FNS (Flight Notification Service) real-time Solace messaging system, delivering NOTAMs the moment they are issued — no scraping, no delays, no polling aviationweather.gov or the ICAO NOTAM portal.
+The **SkyLink NOTAM API** receives NOTAMs continuously from the FAA SWIM FNS (Flight Notification Service) feed and serves them parsed, so you do not need to poll aviationweather.gov or the ICAO NOTAM portal yourself. Coverage is strongest in the United States; international notices are included where the FAA system distributes them, and the feed is not a complete record of every country's notices.
 
 ---
 
@@ -26,12 +26,12 @@ The **SkyLink NOTAM API** taps directly into the FAA SWIM FNS (Flight Notificati
 
 ## Features
 
-- **Real-time data** from FAA SWIM FNS (Solace AMQP messaging / AIXM 5.1)
+- **Continuously received data** from FAA SWIM FNS (Solace AMQP messaging / AIXM 5.1)
 - **Zero polling delay** — NOTAMs delivered as issued, not on a timer
 - **Fully parsed fields** — NOTAM ID, type (N/R/C), location, effective time, expiration time, body text
 - **Raw text preserved** alongside parsed data — for display or manual review
 - **All active NOTAMs** for a given airport in a single call
-- Supports all ICAO airport codes worldwide
+- Accepts any ICAO airport code; coverage is strongest in the United States and is not a complete record of every country's notices
 
 ---
 
@@ -53,8 +53,8 @@ GET /v3/notams/RJTT          # Tokyo Haneda
 
 ## Quick Start
 
-### Get Your Free API Key
-Sign up at [RapidAPI — SkyLink API](https://rapidapi.com/skylink-api-skylink-api-default/api/skylink-api) — 1,000 free requests/month, no credit card required.
+### Get an API Key
+Subscribe to a paid plan on [RapidAPI — SkyLink API](https://rapidapi.com/skylink-api-skylink-api-default/api/skylink-api) or at [skylinkapi.com/pricing](https://skylinkapi.com/pricing/). A Free Trial (1,000 requests/month, personal non-commercial use) is available by application at [skylinkapi.com/apply](https://skylinkapi.com/apply/); it is not open signup.
 
 ### Python — Fetch Active NOTAMs
 
@@ -217,16 +217,16 @@ curl -X GET "https://skylink-api.p.rapidapi.com/v3/notams/KJFK" \
 
 ## GitHub Topics
 
-`notam` `faa` `aviation-api` `faa-swim` `airspace` `efb` `python` `javascript` `rest-api` `notams` `tfr` `free-api` `aviation`
+`notam` `faa` `aviation-api` `faa-swim` `airspace` `efb` `python` `javascript` `rest-api` `notams` `tfr` `aviation`
 
 ---
 
 ## Part of SkyLink API — The All-In-One Aviation Data API
 
-All features are included in a single SkyLink API subscription. No juggling 5 different providers. One key, one schema, one bill.
+One key and one schema across the SkyLink endpoints. Some features, such as historical ADS-B and webhooks, are only on higher plans: see https://skylinkapi.com/pricing/.
 
 - **Website**: https://skylinkapi.com
 - **Full Docs**: https://skylinkapi.com/docs
 - **RapidAPI**: https://rapidapi.com/skylink-api-skylink-api-default/api/skylink-api
-- **Free Tier**: 1,000 requests/month — no credit card required
-- **Data source**: FAA SWIM FNS (Solace AMQP / AIXM 5.1) — real-time, worldwide airports
+- **Free Trial**: 1,000 requests/month, personal non-commercial use, by application at https://skylinkapi.com/apply/
+- **Data source**: FAA SWIM FNS (Solace AMQP / AIXM 5.1), received continuously; strongest for US airports, not a complete record of every country's notices
