@@ -5,9 +5,9 @@
 [![Python](https://img.shields.io/badge/Python-3.8%2B-blue)](https://www.python.org/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-Node.js-yellow)](https://nodejs.org/)
 
-> Get active NOTAMs for any airport via the FAA SWIM real-time feed. Returns raw NOTAM text plus fully parsed fields — NOTAM ID, type, location, effective time, expiration time, and body. No polling of government portals required.
+> Get active NOTAMs for any airport from official aeronautical sources, in real time. Returns raw NOTAM text plus fully parsed fields — NOTAM ID, type, location, effective time, expiration time, and body. No polling of government portals required.
 
-The **SkyLink NOTAM API** receives NOTAMs continuously from the FAA SWIM FNS (Flight Notification Service) feed and serves them parsed, so you do not need to poll aviationweather.gov or the ICAO NOTAM portal yourself. Coverage is strongest in the United States; international notices are included where the FAA system distributes them, and the feed is not a complete record of every country's notices.
+The **SkyLink NOTAM API** receives real-time NOTAMs from official aeronautical sources continuously and serves them parsed, so you do not need to poll aviationweather.gov or the ICAO NOTAM portal yourself. Coverage is strongest in the United States; international notices are included where they are distributed to us, and the feed is not a complete record of every country's notices.
 
 ---
 
@@ -26,7 +26,7 @@ The **SkyLink NOTAM API** receives NOTAMs continuously from the FAA SWIM FNS (Fl
 
 ## Features
 
-- **Continuously received data** from FAA SWIM FNS (Solace AMQP messaging / AIXM 5.1)
+- **Continuously received data** from official aeronautical sources
 - **Zero polling delay** — NOTAMs delivered as issued, not on a timer
 - **Fully parsed fields** — NOTAM ID, type (N/R/C), location, effective time, expiration time, body text
 - **Raw text preserved** alongside parsed data — for display or manual review
@@ -72,7 +72,7 @@ r = requests.get(
 )
 data = r.json()
 
-print(f"{data['total_count']} active NOTAMs for {data['icao']}")
+print(f"{data['total']} active NOTAMs for {data['icao']}")
 for notam in data["notams"][:5]:
     print(f"\n[{notam['notam_id']}] Type: {notam['type']}")
     print(f"  Effective: {notam['effective']} → {notam['expiration']}")
@@ -150,7 +150,7 @@ const { data } = await axios.get(
   { headers }
 );
 
-console.log(`${data.total_count} active NOTAMs at EGLL`);
+console.log(`${data.total} active NOTAMs at EGLL`);
 data.notams.forEach(n => {
   console.log(`[${n.notam_id}] ${n.body}`);
   console.log(`  Expires: ${n.expiration}`);
@@ -172,7 +172,7 @@ curl -X GET "https://skylink-api.p.rapidapi.com/v3/notams/KJFK" \
 ```json
 {
   "icao": "KJFK",
-  "total_count": 23,
+  "total": 23,
   "notams": [
     {
       "notam_id": "1/0001",
@@ -181,8 +181,7 @@ curl -X GET "https://skylink-api.p.rapidapi.com/v3/notams/KJFK" \
       "effective": "2026-03-29T12:00:00Z",
       "expiration": "2026-04-15T23:59:00Z",
       "body": "RWY 04L/22R CLSD DAILY 2200-0600 LOCAL DUE TO CONSTRUCTION",
-      "raw": "!JFK 03/001 JFK RWY 04L/22R CLSD 2203292200-2204150600",
-      "source": "FAA SWIM FNS"
+      "raw": "!JFK 03/001 JFK RWY 04L/22R CLSD 2203292200-2204150600"
     }
   ]
 }
@@ -217,7 +216,7 @@ curl -X GET "https://skylink-api.p.rapidapi.com/v3/notams/KJFK" \
 
 ## GitHub Topics
 
-`notam` `faa` `aviation-api` `faa-swim` `airspace` `efb` `python` `javascript` `rest-api` `notams` `tfr` `aviation`
+`notam` `aviation-api` `airspace` `efb` `python` `javascript` `rest-api` `notams` `tfr` `aviation`
 
 ---
 
@@ -229,4 +228,4 @@ One key and one schema across the SkyLink endpoints. Some features, such as hist
 - **Full Docs**: https://skylinkapi.com/docs
 - **RapidAPI**: https://rapidapi.com/skylink-api-skylink-api-default/api/skylink-api
 - **Free Trial**: 1,000 requests/month, personal non-commercial use, by application at https://skylinkapi.com/apply/
-- **Data source**: FAA SWIM FNS (Solace AMQP / AIXM 5.1), received continuously; strongest for US airports, not a complete record of every country's notices
+- **Data**: real-time NOTAMs from official aeronautical sources, received continuously; strongest for US airports, not a complete record of every country's notices
